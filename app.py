@@ -443,6 +443,8 @@ def clear_data(name):
         save_data()
         return jsonify({"message": f"Data cleared for {name}"})
     return jsonify({"error": "No data found for this name"}), 404
+ 
+# ... [keep all your code above this line] ...
 
 if __name__ == "__main__":
     try:
@@ -451,10 +453,10 @@ if __name__ == "__main__":
         werkzeug_logger = logging.getLogger('werkzeug')
         werkzeug_logger.disabled = True
         app.logger.disabled = True
-        
+
         # Load data
         load_saved_data()
-        
+
         startup_message = f"""
 \033[38;5;196mW\033[38;5;202mh\033[38;5;208ma\033[38;5;214mt\033[38;5;220ms\033[38;5;226mA\033[38;5;190mp\033[38;5;154mp\033[38;5;118m Status \033[38;5;82mTracker \033[38;5;196m⚠️  Not supported anymore
 
@@ -468,19 +470,16 @@ if __name__ == "__main__":
 \033[38;5;213mApplication running at: \033[38;5;159mhttp://localhost:5000\033[0m
 """
         print(startup_message)
+
+        # Use PORT env var if available, otherwise default to 5000
+        port = int(os.environ.get('PORT', 5000))
         
-        # Start the Flask app with minimal logging
-        app.run(debug=False, host="127.0.0.1", port=5000)
-        
+        # Start the Flask app
+        app.run(debug=False, host="0.0.0.0", port=port)
+
     except Exception as e:
         print("\033[91mError starting server:\033[0m")
         print(f"\033[91m{str(e)}\033[0m")
         print("\nFull traceback:")
         traceback.print_exc()
-        sys.exit(1)
-import os
-
-if __name__ == '__main__':
-    # Use the PORT env var if available, otherwise default to 5000
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port, debug=True)
+        sys.exit(1) e)
