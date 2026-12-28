@@ -442,8 +442,8 @@ def clear_data(name):
         del status_data[name]
         save_data()
         return jsonify({"message": f"Data cleared for {name}"})
-    return jsonify({"error": "No data found for this name"}), 404
- 
+    return jsonify({"error": "No data found for this name"}), 
+    
 # ... [keep all your code above this line] ...
 
 if __name__ == "__main__":
@@ -458,7 +458,7 @@ if __name__ == "__main__":
         load_saved_data()
 
         startup_message = f"""
-\033[38;5;196mW\033[38;5;202mh\033[38;5;208ma\033[38;5;214mt\033[38;5;220ms\033[38;5;226mA\033[38;5;190mp\033[38;5;154mp\033[38;5;118m Status \033[38;5;82mTracker \033[38;5;196m⚠️  Not supported anymore
+\033[38;5;196mW\033[38;5;202mh\033[38;5;208ma\033[38;5[214mt\033[38;5;220ms\033[38;5;226mA\033[38;5;190mp\033[38;5;154mp\033[38;5;118m Status \033[38;5;82mTracker \033[38;5;196m⚠️  Not supported anymore
 
 \033[38;5;51mAuthor: \033[38;5;227m@remcostoeten
 \033[38;5;51mGitHub: \033[38;5;227mhttps://github.com/remcostoeten
@@ -482,4 +482,4 @@ if __name__ == "__main__":
         print(f"\033[91m{str(e)}\033[0m")
         print("\nFull traceback:")
         traceback.print_exc()
-        sys.exit(1) e)
+        sys.exit(1)
