@@ -1,8 +1,7 @@
-status_data.json
-app.log
-~/chrome-profile/
-.vercel
-__pycache__/app.cpython-310.pyc
-~/chrome-profile/
-status_history.json
-*ChromeProfile*
+__pycache__/
+*.pyc
+venv/
+.env
+chrome-profile/
+*.log
+.DS_Store
