@@ -477,4 +477,9 @@ if __name__ == "__main__":
         print(f"\033[91m{str(e)}\033[0m")
         print("\nFull traceback:")
         traceback.print_exc()
-        sys.exit(1)
+        sys.exit(1) 
+
+if __name__ == '__main__':
+    # This allows the app to work on both local machines and cloud hosts
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
